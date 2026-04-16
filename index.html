@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donktra – Sport-Events in deiner Nähe</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #2E7D5B;
+      --green-light: #e8f5ee;
+      --text:    #1a1a1a;
+      --muted:   #5a6470;
+      --border:  #e4e8ec;
+      --bg:      #f6f8f6;
+      --white:   #ffffff;
+      --radius:  14px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 56px;
+    }
+    nav .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--green);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--green); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #1a5c3f 100%);
+      color: white;
+      text-align: center;
+      padding: 72px 24px 80px;
+    }
+    .hero-icon {
+      width: 88px;
+      height: 88px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 18px;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      max-width: 900px;
+      margin: 64px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ── LEGAL SECTIONS ── */
+    .legal-wrapper {
+      max-width: 760px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .legal-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      margin-bottom: 32px;
+    }
+    .legal-card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--green-light);
+    }
+    .legal-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 20px 0 6px;
+    }
+    .legal-card p, .legal-card li {
+      font-size: 14px;
+      color: #3a4450;
+      line-height: 1.7;
+    }
+    .legal-card ul {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+    .legal-card li { margin-bottom: 4px; }
+    .legal-card a { color: var(--green); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--white);
+    }
+    footer a { color: var(--green); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .legal-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="brand" href="#top">⚽ Donktra</a>
+  <a href="#app">App</a>
+  <a href="#datenschutz">Datenschutz</a>
+  <a href="#impressum">Impressum</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-icon">⚽</div>
+  <h1>Donktra</h1>
+  <p>Finde Sport-Events in deiner Nähe, verabrede dich mit Freunden und bleib aktiv.</p>
+  <span class="badge">📱 Bald verfügbar im App Store</span>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="app">
+  <div class="feature-card">
+    <div class="feature-icon">📍</div>
+    <h3>Events in der Nähe</h3>
+    <p>Entdecke öffentliche Sport-Events nach Entfernung sortiert – Fußball, Basketball, Laufen und mehr.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🏃</div>
+    <h3>Event erstellen</h3>
+    <p>Veranstalte dein eigenes Event, lade Freunde ein und verwalte Teilnehmer mit wenigen Klicks.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">👥</div>
+    <h3>Freunde finden</h3>
+    <p>Vernetze dich mit anderen Sportbegeisterten, schick Freundschaftsanfragen und bleib in Kontakt.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔔</div>
+    <h3>Benachrichtigungen</h3>
+    <p>Erhalte Hinweise bei Einladungen, Teilnahme-Anfragen und Freundschaftsanfragen in Echtzeit.</p>
+  </div>
+</section>
+
+<!-- DATENSCHUTZ -->
+<div class="legal-wrapper">
+  <div class="legal-card" id="datenschutz">
+    <h2>Datenschutzerklärung</h2>
+
+    <p>Diese Datenschutzerklärung informiert dich über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten innerhalb der App <strong>Donktra</strong>. Sie gilt in Übereinstimmung mit der Datenschutz-Grundverordnung (DSGVO) sowie dem österreichischen Datenschutzgesetz (DSG).</p>
+
+    <h3>1. Verantwortlicher</h3>
+    <p>Tim Zemann<br>Bahngasse 2/3, 2514 Traiskirchen, Österreich<br>E-Mail: <a href="mailto:tim.zemann@gmx.at">tim.zemann@gmx.at</a></p>
+
+    <h3>2. Welche Daten werden erhoben?</h3>
+    <ul>
+      <li>E-Mail-Adresse (Registrierung &amp; Anmeldung)</li>
+      <li>Benutzername und optionaler Klarname</li>
+      <li>Optionale Profilangaben: Wohnort, Bio, Lieblingssportarten</li>
+      <li>Erstellte und besuchte Sport-Events</li>
+      <li>Freundschaftsverbindungen zu anderen Nutzern</li>
+      <li>Gerätestandort (GPS), sofern Berechtigung erteilt – ausschließlich zur Entfernungsberechnung, wird nicht dauerhaft gespeichert</li>
+      <li>Eingegebene Adressen bei der Event-Erstellung</li>
+    </ul>
+
+    <h3>3. Zweck der Verarbeitung</h3>
+    <ul>
+      <li>Bereitstellung der App-Funktionen (Events erstellen, beitreten, Freunde finden)</li>
+      <li>Anzeige von Events in deiner Nähe</li>
+      <li>Kommunikation zwischen Nutzern (Einladungen, Anfragen)</li>
+      <li>Sicherheit und Missbrauchsvermeidung</li>
+    </ul>
+
+    <h3>4. Rechtsgrundlage</h3>
+    <ul>
+      <li>Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung</li>
+      <li>Art. 6 Abs. 1 lit. a DSGVO – Einwilligung (Standortzugriff)</li>
+      <li>Art. 6 Abs. 1 lit. f DSGVO – Berechtigte Interessen (Sicherheit &amp; Betrieb)</li>
+    </ul>
+
+    <h3>5. Drittanbieter &amp; Datenweitergabe</h3>
+    <p><strong>Supabase</strong> (Datenbank &amp; Authentifizierung)<br>
+    Anbieter: Supabase Inc., USA – Serverstandort: Frankfurt, EU<br>
+    <a href="https://supabase.com/privacy" target="_blank">Datenschutz von Supabase</a></p>
+
+    <p style="margin-top:10px"><strong>OpenStreetMap / Nominatim</strong> (Adress-Autocomplete)<br>
+    Bei der Adresseingabe werden Suchanfragen an OpenStreetMap gesendet. Es werden keine Account- oder Nutzerdaten übermittelt.<br>
+    <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank">Datenschutz von OpenStreetMap</a></p>
+
+    <p style="margin-top:10px">Standortdaten werden ausschließlich lokal auf dem Gerät verarbeitet und nicht weitergegeben.</p>
+
+    <h3>6. Speicherdauer</h3>
+    <p>Deine Daten werden gespeichert, solange dein Konto aktiv ist. Nach Kontolöschung werden alle personenbezogenen Daten innerhalb von 30 Tagen gelöscht.</p>
+
+    <h3>7. Deine Rechte (DSGVO Art. 15–22)</h3>
+    <ul>
+      <li>Auskunft über deine gespeicherten Daten (Art. 15)</li>
+      <li>Berichtigung unrichtiger Daten (Art. 16)</li>
+      <li>Löschung deiner Daten (Art. 17)</li>
+      <li>Einschränkung der Verarbeitung (Art. 18)</li>
+      <li>Datenübertragbarkeit (Art. 20)</li>
+      <li>Widerspruch gegen die Verarbeitung (Art. 21)</li>
+    </ul>
+    <p>Zur Ausübung deiner Rechte: <a href="mailto:tim.zemann@gmx.at">tim.zemann@gmx.at</a></p>
+
+    <h3>8. Beschwerderecht</h3>
+    <p>Österreichische Datenschutzbehörde<br>
+    Barichgasse 40–42, 1030 Wien<br>
+    <a href="https://dsb.gv.at" target="_blank">dsb.gv.at</a></p>
+
+    <h3>9. Minderjährige</h3>
+    <p>Die App richtet sich nicht an Personen unter 16 Jahren.</p>
+
+    <h3>10. Stand</h3>
+    <p>April 2026</p>
+  </div>
+
+  <!-- IMPRESSUM -->
+  <div class="legal-card" id="impressum">
+    <h2>Impressum</h2>
+    <p>Angaben gemäß § 5 E-Commerce-Gesetz (ECG)</p>
+
+    <h3>Herausgeber</h3>
+    <p>Tim Zemann<br>Bahngasse 2/3<br>2514 Traiskirchen<br>Österreich</p>
+
+    <h3>Kontakt</h3>
+    <p>E-Mail: <a href="mailto:tim.zemann@gmx.at">tim.zemann@gmx.at</a></p>
+
+    <h3>App-Name</h3>
+    <p>Donktra</p>
+
+    <h3>Haftungsausschluss</h3>
+    <p>Der Herausgeber übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Inhalte. Für Inhalte, die von Nutzern erstellt werden (Events, Profilangaben), übernimmt der Herausgeber keine Haftung.</p>
+
+    <h3>Open-Source-Lizenzen</h3>
+    <p>Diese App verwendet Open-Source-Bibliotheken unter MIT- und BSD-Lizenz. Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> (ODbL).</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Tim Zemann &nbsp;·&nbsp;
+  <a href="#datenschutz">Datenschutz</a> &nbsp;·&nbsp;
+  <a href="#impressum">Impressum</a>
+</footer>
+
+</body>
+</html>
